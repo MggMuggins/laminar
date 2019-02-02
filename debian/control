@@ -2,7 +2,12 @@ Source: laminar
 Section: devel
 Priority: optional
 Maintainer: Dmitry Bogatov <KAction@debian.org>
-Build-Depends: debhelper-compat (= 11)
+Build-Depends:
+ capnproto (>= 0.7.0~),
+ debhelper-compat (= 11),
+ libboost1.67-dev,
+ libcapnp-dev (>= 0.7.0~),
+ rapidjson-dev,
 Standards-Version: 4.3.0
 Homepage: https://laminar.ohwg.net
 Vcs-Browser: https://salsa.debian.org/debian/laminar
@@ -10,7 +15,9 @@ Vcs-Git: https://salsa.debian.org/debian/laminar.git
 
 Package: laminar
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
 Description: lightweight and modular continuous integration service
  The Laminar is a system to automate the compile/test cycle required
  by most software projects to validate code changes. By automatically
