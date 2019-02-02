@@ -28,10 +28,10 @@ Depends:
  ${shlibs:Depends},
  laminarc,
  laminard
-Description: ${S:Short-Desc} (meta-package)
+Description: ${S:Short-Desc} (metapackage)
  ${S:Long-Desc}
  .
- This is meta package, depending both on laminar server and client.
+ This is metapackage, depending both on laminar server and client.
 
 Package: laminarc
 Architecture: any
