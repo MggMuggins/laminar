@@ -8,6 +8,7 @@ Build-Depends:
  libboost1.67-dev,
  libcapnp-dev (>= 0.7.0~),
  rapidjson-dev,
+ cmake
 Standards-Version: 4.3.0
 Homepage: https://laminar.ohwg.net
 Vcs-Browser: https://salsa.debian.org/debian/laminar
