@@ -10,6 +10,11 @@ Build-Depends:
  rapidjson-dev,
  cmake,
  dh-sysuser,
+ libjs-vue,
+ libjs-vue-router,
+ libjs-chart.js,
+ libjs-ansi-up,
+ libjs-bootstrap,
 Standards-Version: 4.3.0
 Homepage: https://laminar.ohwg.net
 Vcs-Browser: https://salsa.debian.org/debian/laminar
