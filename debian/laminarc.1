@@ -2,7 +2,8 @@
 .Dt LAMINARC 1
 .Sh NAME
 .Nm laminarc
-client to laminar continous integration server
+\-
+client to laminar continuous integration server
 .Sh SYNOPSIS
 .Nm laminarc Li queue Ar job Op Ar params ...
 .Nm laminarc Li start Ar job Op Ar params ...
@@ -54,11 +55,12 @@ address of server to connect. May be of the form
 fallback server address variable. It is set by
 .Nm laminard
 during execution of scripts.
+.El
 .Sh SEE ALSO
 .Xr laminard 8
 .Sh AUTHORS
 .An Oliver Giles
-created Laminar continous integration system.
+created Laminar continuous integration system.
 .An Dmitry Bogatov
 created this manual page for Debian project (but it can be used
 by others).
