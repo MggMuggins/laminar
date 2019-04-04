@@ -8,6 +8,7 @@ Build-Depends:
  libboost1.67-dev,
  libcapnp-dev (>= 0.7.0~),
  rapidjson-dev,
+ bash-completion,
  cmake,
  dh-sysuser,
  libjs-vue,
