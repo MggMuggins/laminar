@@ -55,6 +55,8 @@ Architecture: any
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
+Recommends:
+ daemon,
 Description: ${S:Short-Desc} (server)
  ${S:Long-Desc}
  .
