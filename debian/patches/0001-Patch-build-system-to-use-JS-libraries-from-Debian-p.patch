@@ -2,12 +2,14 @@ From: Dmitry Bogatov <KAction@debian.org>
 Date: Wed, 3 Apr 2019 23:57:27 +0000
 Subject: Patch build system to use JS libraries from Debian packages
 
+This fixed version of patch is contributed by upstream author, Oliver
+Giles.
 ---
  CMakeLists.txt | 20 ++++++++++----------
  1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index cf73a1b..d18dc65 100644
+index cf73a1b..a80d725 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -70,16 +70,16 @@ add_custom_command(OUTPUT index_html_size.h
@@ -26,13 +28,13 @@ index cf73a1b..d18dc65 100644
 -        css/bootstrap.min.css EXPECTED_MD5 5d5357cb3704e1f43a1f5bfed2aebf42)
 +file(DOWNLOAD file:///usr/share/javascript/vue/vue.min.js
 +              js/vue.min.js)
-+file(DOWNLOAD file:///usr/share/javascript/vue-router/vue-router.common.js
++file(DOWNLOAD file:///usr/share/javascript/vue-router/vue-router.min.js
 +              js/vue-router.min.js)
-+file(DOWNLOAD file://usr/share/javascript/ansi_up/ansi_up.min.js
++file(DOWNLOAD file:///usr/lib/nodejs/ansi_up/ansi_up.js
 +              js/ansi_up.js)
-+file(DOWNLOAD file://usr/share/javascript/chart.js/Chart.min.js
++file(DOWNLOAD file:///usr/share/javascript/chart.js/Chart.min.js
 +              js/Chart.min.js)
-+file(DOWNLOAD file://usr/share/javascript/bootstrap/css/bootstrap.min.css
++file(DOWNLOAD file:///usr/share/javascript/bootstrap/css/bootstrap.min.css
 +              css/bootstrap.min.css)
  # ...and compile them
  generate_compressed_bins(${CMAKE_BINARY_DIR} js/vue-router.min.js js/vue.min.js
