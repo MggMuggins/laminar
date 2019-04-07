@@ -6,6 +6,7 @@ Build-Depends:
  capnproto (>= 0.7.0~),
  debhelper-compat (= 11),
  libboost1.67-dev,
+ zlib1g-dev,
  libcapnp-dev (>= 0.7.0~),
  rapidjson-dev,
  bash-completion,
