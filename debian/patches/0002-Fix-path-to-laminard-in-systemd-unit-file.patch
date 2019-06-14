@@ -1,0 +1,26 @@
+From: Dmitry Bogatov <KAction@debian.org>
+Date: Fri, 14 Jun 2019 03:54:14 +0000
+Subject: Fix path to laminard in systemd unit file
+
+Adjust systemd unit file, provided by upstream to match installation
+path in Debian: Debian package installs server into /sbin.
+
+
+Thanks: Paolo Greppi <paolo.greppi@libpf.com>
+---
+ etc/laminar.service | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/etc/laminar.service b/etc/laminar.service
+index c2a486f..1b44b37 100644
+--- a/etc/laminar.service
++++ b/etc/laminar.service
+@@ -5,7 +5,7 @@ After=network.target
+ [Service]
+ User=laminar
+ EnvironmentFile=-/etc/laminar.conf
+-ExecStart=/usr/bin/laminard
++ExecStart=/usr/sbin/laminard
+ 
+ [Install]
+ WantedBy=multi-user.target
