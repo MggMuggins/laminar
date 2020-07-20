@@ -1,5 +1,5 @@
 ///
-/// Copyright 2019 Oliver Giles
+/// Copyright 2019-2020 Oliver Giles
 ///
 /// This file is part of Laminar
 ///
@@ -83,10 +83,13 @@ Leader::Leader(kj::AsyncIoContext &ioContext, kj::Filesystem &fs, const char *jo
             scripts.pop();
         // TODO: probably shouldn't do this if we are already in a runOnAbort script
         kill(-currentGroupId, SIGTERM);
-        // TODO: wait a few seconds for exit, then send KILL?
+        return this->ioContext.provider->getTimer().afterDelay(2*kj::SECONDS).then([this]{
+            fprintf(stderr, "[laminar] sending SIGKILL to process group %d\n", currentGroupId);
+            kill(-currentGroupId, SIGKILL);
+        });
     }));
 
-    pipe(setEnvPipe);
+    LSYSCALL(pipe(setEnvPipe));
     auto event = ioContext.lowLevelProvider->wrapInputFd(setEnvPipe[0], kj::LowLevelAsyncIoProvider::TAKE_OWNERSHIP);
     auto buffer = kj::heapArrayBuilder<char>(1024);
     tasks.add(readEnvPipe(event, buffer.asPtr().begin()).attach(kj::mv(event), kj::mv(buffer)));
