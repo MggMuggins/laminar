@@ -1,3 +1,3 @@
-usr/usr/sbin/laminard /usr/sbin
-usr/etc/laminar.conf /etc
-usr/lib/systemd/system/laminar.service /lib/systemd/system
+usr/sbin/laminard /usr/sbin
+etc/laminar.conf /etc
+lib/systemd/system/laminar.service /lib/systemd/system

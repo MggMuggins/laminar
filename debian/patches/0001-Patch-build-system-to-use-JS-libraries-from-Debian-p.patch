@@ -12,7 +12,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 index cf73a1b..a80d725 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -70,16 +70,16 @@ add_custom_command(OUTPUT index_html_size.h
+@@ -83,14 +83,14 @@ add_custom_command(OUTPUT index_html_size.h
      DEPENDS src/resources/index.html)
  
  # Download 3rd-party frontend JS libs...
@@ -24,8 +24,6 @@ index cf73a1b..a80d725 100644
 -        js/ansi_up.js EXPECTED_MD5 158566dc1ff8f2804de972f7e841e2f6)
 -file(DOWNLOAD https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js
 -        js/Chart.min.js EXPECTED_MD5 f6c8efa65711e0cbbc99ba72997ecd0e)
--file(DOWNLOAD https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css
--        css/bootstrap.min.css EXPECTED_MD5 5d5357cb3704e1f43a1f5bfed2aebf42)
 +file(DOWNLOAD file:///usr/share/javascript/vue/vue.min.js
 +              js/vue.min.js)
 +file(DOWNLOAD file:///usr/share/javascript/vue-router/vue-router.min.js
@@ -34,8 +32,6 @@ index cf73a1b..a80d725 100644
 +              js/ansi_up.js)
 +file(DOWNLOAD file:///usr/share/javascript/chart.js/Chart.min.js
 +              js/Chart.min.js)
-+file(DOWNLOAD file:///usr/share/javascript/bootstrap/css/bootstrap.min.css
-+              css/bootstrap.min.css)
  # ...and compile them
  generate_compressed_bins(${CMAKE_BINARY_DIR} js/vue-router.min.js js/vue.min.js
-     js/ansi_up.js js/Chart.min.js css/bootstrap.min.css)
+     js/ansi_up.js js/Chart.min.js)

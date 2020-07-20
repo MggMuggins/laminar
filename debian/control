@@ -16,7 +16,6 @@ Build-Depends:
  libjs-vue-router,
  libjs-chart.js,
  libjs-ansi-up,
- libjs-bootstrap,
  libsqlite3-dev,
 Standards-Version: 4.3.0
 Homepage: https://laminar.ohwg.net

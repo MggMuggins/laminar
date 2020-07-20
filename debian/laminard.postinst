@@ -4,5 +4,8 @@ set -e
 #DEBHELPER#
 
 # This code must be after debhelper token, since it uses "laminar" system user.
-mkdir -p /var/lib/laminar/cfg/{jobs,contexts,scripts}
+for f in jobs contexts scripts
+do
+	mkdir -p /var/lib/laminar/cfg/$f
+done
 chown laminar:laminar /var/lib/laminar
