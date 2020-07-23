@@ -4,7 +4,7 @@ UPSTREAM_VERSION ?= $(shell dpkg-parsechangelog \
                       | sed -rne 's/^Version: ([0-9.]+)[-+].*$$/\1/p')
 
 override_dh_auto_configure:
-	dh_auto_configure -- -DLAMINAR_VERSION=$(UPSTREAM_VERSION) -DCMAKE_INSTALL_PREFIX="/usr"
+	dh_auto_configure -- -DLAMINAR_VERSION=$(UPSTREAM_VERSION)
 
 %:
 	dh $@ --with sysuser,bash-completion --remove-d
