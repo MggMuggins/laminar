@@ -1,5 +1,5 @@
-laminar (0.9-1) experimental; urgency=medium
+laminar (1.0-1) experimental; urgency=medium
 
   * Initial release (Closes: #919181)
 
- -- Ruben Pollan <meskio@sindominio.net>  Thu, 26 Nov 2020 18:01:29 +0000
+ -- Ruben Pollan <meskio@sindominio.net>  Mon, 7 Dec 2020 18:01:29 +0000
