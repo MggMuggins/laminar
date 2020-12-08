@@ -4,7 +4,7 @@ Upstream-Contact: Oliver Giles <ohw.giles@gmail.com>
 Source: https://github.com/ohwgiles/laminar
 
 Files: *
-Copyright: 2015-2018 Oliver Giles <ohw.giles@gmail.com>
+Copyright: 2015-2020 Oliver Giles <ohw.giles@gmail.com>
 License: GPL-3+
 
 Files: debian/*
