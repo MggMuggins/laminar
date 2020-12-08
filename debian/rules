@@ -1,5 +1,9 @@
 #!/usr/bin/make -f
 
+# enable hardening
+# https://lintian.debian.org/tags/hardening-no-bindnow.html
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
 include /usr/share/dpkg/pkg-info.mk
 
 override_dh_auto_configure:
