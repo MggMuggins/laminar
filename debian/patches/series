@@ -1,1 +1,4 @@
 0001-Patch-build-system-to-use-JS-libraries-from-Debian-p.patch
+0002-Fix-errors-on-the-man-page.patch
+0003-Add-Documentation-links-to-the-systemd-service.patch
+0004-Update-client.cpp.patch
