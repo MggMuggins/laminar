@@ -37,7 +37,7 @@ Description: lightweight and modular continuous integration service (metapackage
  build problems are pinpointed quickly, before other developers are
  inconvenienced by the failure.
  .
- This is metapackage, depending both on laminar server and client.
+ This is metapackage, depending both on the laminar server and client.
 
 Package: laminarc
 Architecture: any
@@ -51,7 +51,7 @@ Description: lightweight and modular continuous integration service (client)
  build problems are pinpointed quickly, before other developers are
  inconvenienced by the failure.
  .
- This package contains client programs to control laminar server.
+ This package contains client programs to control the laminar server.
 
 Package: laminard
 Architecture: any
@@ -69,4 +69,4 @@ Description: lightweight and modular continuous integration service (server)
  build problems are pinpointed quickly, before other developers are
  inconvenienced by the failure.
  .
- This package contains laminar server.
+ This package contains the laminar server.
