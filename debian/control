@@ -13,7 +13,6 @@ Build-Depends:
  cmake,
  dh-sysuser,
  libjs-vue,
- libjs-vue-router (>= 3.4.8),
  libjs-chart.js,
  libjs-ansi-up,
  libsqlite3-dev,
