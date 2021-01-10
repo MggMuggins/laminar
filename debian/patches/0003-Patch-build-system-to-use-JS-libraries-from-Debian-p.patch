@@ -24,7 +24,7 @@ index cf73a1b..a80d725 100644
 -        js/Chart.min.js EXPECTED_MD5 f6c8efa65711e0cbbc99ba72997ecd0e)
 +file(DOWNLOAD file:///usr/share/javascript/vue/vue.min.js
 +              js/vue.min.js)
-+file(DOWNLOAD file:///usr/lib/nodejs/ansi_up/ansi_up.js
++file(DOWNLOAD file:///usr/share/javascript/ansi_up/ansi_up.min.js
 +              js/ansi_up.js)
 +file(DOWNLOAD file:///usr/share/javascript/chart.js/Chart.min.js
 +              js/Chart.min.js)
