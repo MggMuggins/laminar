@@ -1,4 +1,11 @@
-laminar (1.0-1) unstable; urgency=medium
+laminar (1.0-2) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Remove libjs-vue-router dependency.
+
+ -- Ruben Pollan <meskio@sindominio.net>  Mon, 18 Jan 2021 13:42:20 +0100
+
+laminar (1.0-1) experimental; urgency=medium
 
   * Initial release (Closes: #919181)
 
