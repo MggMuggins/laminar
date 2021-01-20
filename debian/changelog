@@ -1,3 +1,9 @@
+laminar (1.0-3) unstable; urgency=medium
+
+  * Depend on libboost-dev instead of an especific version
+
+ -- Ruben Pollan <meskio@sindominio.net>  Wed, 20 Jan 2021 12:02:43 +0100
+
 laminar (1.0-2) unstable; urgency=medium
 
   * Non-maintainer upload.
