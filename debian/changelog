@@ -1,6 +1,7 @@
 laminar (1.0-3) unstable; urgency=medium
 
-  * Depend on libboost-dev instead of an especific version
+  * Depend on libboost-dev instead of a concrete version, so it will build
+    with the one existing on debian.
 
  -- Ruben Pollan <meskio@sindominio.net>  Wed, 20 Jan 2021 12:02:43 +0100
 
