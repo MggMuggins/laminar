@@ -6,8 +6,8 @@ laminar (1.0-3) unstable; urgency=medium
 
 laminar (1.0-2) unstable; urgency=medium
 
-  * Non-maintainer upload.
   * Remove libjs-vue-router dependency.
+  * Upload to unstable.
 
  -- Ruben Pollan <meskio@sindominio.net>  Mon, 18 Jan 2021 13:42:20 +0100
 
