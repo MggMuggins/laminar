@@ -16,7 +16,7 @@ Build-Depends:
  libjs-chart.js,
  libjs-ansi-up,
  libsqlite3-dev,
-Standards-Version: 4.5.1
+Standards-Version: 4.6.0
 Rules-Requires-Root: no
 Homepage: https://laminar.ohwg.net
 Vcs-Browser: https://salsa.debian.org/debian/laminar/
