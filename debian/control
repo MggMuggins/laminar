@@ -1,7 +1,7 @@
 Source: laminar
 Section: devel
 Priority: optional
-Maintainer: Ruben Pollan <meskio@sindominio.net>
+Maintainer: Wesley Hershberger <wesley.hershberger@gmail.com>
 Build-Depends:
  capnproto (>= 0.7.0~),
  debhelper-compat (= 13),
@@ -11,12 +11,13 @@ Build-Depends:
  rapidjson-dev,
  bash-completion,
  cmake,
+ pkgconf,
  dh-sysuser,
  libjs-vue,
  libjs-chart.js,
  libjs-ansi-up,
  libsqlite3-dev,
-Standards-Version: 4.6.0
+Standards-Version: 4.7.0
 Rules-Requires-Root: no
 Homepage: https://laminar.ohwg.net
 Vcs-Browser: https://salsa.debian.org/debian/laminar/
@@ -28,7 +29,8 @@ Depends:
  ${misc:Depends},
  ${shlibs:Depends},
  laminarc,
- laminard
+ laminard,
+Section: metapackages
 Description: lightweight and modular continuous integration service (metapackage)
  The Laminar is a system to automate the compile/test cycle required
  by most software projects to validate code changes. By automatically
@@ -36,7 +38,7 @@ Description: lightweight and modular continuous integration service (metapackage
  build problems are pinpointed quickly, before other developers are
  inconvenienced by the failure.
  .
- This is metapackage, depending both on the laminar server and client.
+ This is a metapackage, depending both on the laminar server and client.
 
 Package: laminarc
 Architecture: any
