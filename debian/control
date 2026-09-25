@@ -59,8 +59,6 @@ Depends:
  ${shlibs:Depends},
 Pre-Depends:
  ${misc:Pre-Depends}
-Recommends:
- daemon,
 Description: lightweight and modular continuous integration service (server)
  The Laminar is a system to automate the compile/test cycle required
  by most software projects to validate code changes. By automatically
