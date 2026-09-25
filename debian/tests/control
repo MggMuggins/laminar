@@ -1,0 +1,3 @@
+Tests: smoke
+Depends: laminar, wget
+Restrictions: needs-root
