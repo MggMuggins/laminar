@@ -1,1 +1,3 @@
 0000-Patch-build-system-to-use-JS-libraries-from-Debian-p.patch
+fix-memory-leak-in-handleBadgeRequest.patch
+fix-buffer-overflow.patch

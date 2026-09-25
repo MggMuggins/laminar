@@ -1,0 +1,30 @@
+From: Wesley Hershberger <wesley.hershberger@gmail.com>
+Date: Thu, 24 Sep 2026 19:44:50 -0500
+Subject: Fix memory leak in handleBadgeRequest
+
+Signed-off-by: Wesley Hershberger <wesley.hershberger@gmail.com>
+Origin: upstream, https://github.com/ohwgiles/laminar/commit/d25b7a46bbbc1e1f84a0fe35d352f307ea5ccc16
+---
+ src/laminar.cpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/laminar.cpp b/src/laminar.cpp
+index 6b5b281..e7ecf98 100644
+--- a/src/laminar.cpp
++++ b/src/laminar.cpp
+@@ -30,6 +30,7 @@
+ #include <fcntl.h>
+ #include <fnmatch.h>
+ #include <fstream>
++#include <cstdlib>
+ #include <zlib.h>
+ 
+ #define COMPRESS_LOG_MIN_SIZE 1024
+@@ -872,6 +873,7 @@ R"x(
+         return false;
+ 
+     badge = svg;
++    std::free(svg);
+     return true;
+ }
+ 
