@@ -1,0 +1,17 @@
+#!/bin/bash
+
+set -e
+
+mkdir -p /var/lib/laminar/cfg/jobs/
+
+cat <<EOF >/var/lib/laminar/cfg/jobs/hello.run
+#!/bin/bash
+
+echo "Hello, world!"
+EOF
+
+chmod 755 /var/lib/laminar/cfg/jobs/hello.run
+
+laminarc run hello
+
+wget http://localhost:8080/log/hello/1 --output-document=- --quiet | grep -q 'Hello, world!'
