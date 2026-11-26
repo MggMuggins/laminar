@@ -1,3 +1,24 @@
+laminar (1.4-1) unstable; urgency=medium
+
+  * New upstream release
+  * d/.gbp.conf: Barebones gbp config
+  * Refresh patch for new upstream release
+  * d/copyright: Update
+  * d/control: Misc fixes:
+    - Adopt package
+    - Add missing Build-Depends: pkgconf
+    - Add missing Section: metapackages for 'laminar'
+  * d/laminard.links: Remove link to /etc/default/laminar
+  * d/laminard.init: Drop deprecated init script
+  * d/laminard.install: Fix aliased install path (usr merge)
+  * d/rules: Drop invalid dh flag
+  * d/tests: Add basic DEP-8 test
+  * Fix minor memory-safety bugs
+    - d/p/fix-buffer-overflow.patch
+    - d/p/fix-memory-leak-in-handleBadgeRequest.patch
+
+ -- Wesley Hershberger <wesley.hershberger@gmail.com>  Thu, 26 Nov 2026 11:48:18 -0600
+
 laminar (1.2-1.gbpd14b3f) unstable; urgency=medium
 
   * New upstream release.
