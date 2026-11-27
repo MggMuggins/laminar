@@ -5,6 +5,7 @@ Maintainer: Wesley Hershberger <wesley.hershberger@gmail.com>
 Build-Depends:
  capnproto (>= 0.7.0~),
  debhelper-compat (= 13),
+ dh-sequence-installsysusers,
  libboost-dev,
  zlib1g-dev,
  libcapnp-dev (>= 0.7.0~),
@@ -12,7 +13,6 @@ Build-Depends:
  bash-completion,
  cmake,
  pkgconf,
- dh-sysuser,
  libjs-vue,
  libjs-chart.js,
  libjs-ansi-up,
