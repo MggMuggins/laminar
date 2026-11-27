@@ -1,3 +1,27 @@
+laminar (1.4-1) unstable; urgency=medium
+
+  * New upstream release (Closes: #1155458)
+  * d/.gbp.conf: Barebones gbp config
+  * Refresh patch for new upstream release
+    - d/p/0000-Patch-build-system-to-use-JS-libraries-from-Debian-p.patch
+  * d/laminard.links: Remove link to /etc/default/laminar
+  * d/laminard.init: Drop deprecated init script
+  * d/laminard.install: Fix aliased install path (usr merge)
+  * d/rules: Drop invalid dh flag
+  * d/control: Misc fixes:
+    - Adopt package
+    - Standards-Version 4.7.4
+    - Add missing Build-Depends: pkgconf
+    - Add missing Section: metapackages for 'laminar'
+  * Replace dh-sysuser with dh-installsysusers
+  * d/tests: Add basic DEP-8 test
+  * Fix minor memory-safety bugs
+    - d/p/fix-buffer-overflow.patch
+    - d/p/fix-memory-leak-in-handleBadgeRequest.patch
+  * d/copyright: Update
+
+ -- Wesley Hershberger <wesley.hershberger@gmail.com>  Fri, 27 Nov 2026 09:29:40 -0600
+
 laminar (1.2-1.gbpd14b3f) unstable; urgency=medium
 
   * New upstream release.
