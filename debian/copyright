@@ -7,6 +7,24 @@ Files: *
 Copyright: 2015-2026 Oliver Giles <ohw.giles@gmail.com>
 License: GPL-3+
 
+Files: /usr/share/javascript/vue/vue.min.js
+Copyright: 2013-present, Yuxi (Evan) You
+License: Expat
+Comment: This file is provided by the libjs-vue package; it is copied verbatim
+ into the laminard binary.
+
+Files: /usr/share/javascript/ansi_up/ansi_up.min.js
+Copyright: 2011, Dru Nelson <drudru@gmail.com>
+License: Expat
+Comment: This file is provided by the libjs-ansi-up package; it is copied
+ verbatim into the laminard binary.
+
+Files: /usr/share/javascript/chart.js/Chart.min.js
+Copyright: 2014-2021, Chart.js Contributors
+License: Expat
+Comment: This file is provided by the libjs-chart.js package; it is copied
+ verbatim into the laminard binary.
+
 Files: debian/*
 Copyright:
  2019 Dmitry Bogatov <KAction@debian.org>
@@ -30,3 +48,24 @@ License: GPL-3+
 Comment:
  On Debian systems, the complete text of the GNU General Public
  License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person
+ obtaining a copy of this software and associated documentation files
+ (the "Software"), to deal in the Software without restriction,
+ including without limitation the rights to use, copy, modify, merge,
+ publish, distribute, sublicense, and/or sell copies of the Software,
+ and to permit persons to whom the Software is furnished to do so,
+ subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be
+ included in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+ BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
