@@ -1,0 +1,165 @@
+From: Wesley Hershberger <wesley.hershberger@gmail.com>
+Date: Mon, 7 Dec 2026 07:23:43 -0600
+Subject: laminar.service: Reconfigure configuration directories
+
+Eliminate postinsts by creating empty laminard config directories at
+service start.
+
+For new installs, create config dirs in `/etc/laminar` and symlink to
+`LAMINAR_HOME`. Existing configurations can continue to use
+/var/lib/laminar/cfg.
+
+This allows laminard's filesystem access to be rw xor rx when
+/var/lib/laminar/cfg is a symlink; this should harden laminar against
+RCEs.
+
+Signed-off-by: Wesley Hershberger <wesley.hershberger@gmail.com>
+Origin: https://github.com/MggMuggins/laminar/commit/6b48a3bc82993f513ee3d7efb0c5c6d80b21d9c7
+Forwarded: https://github.com/ohwgiles/laminar/pull/245
+---
+ etc/laminar.service.in     | 6 ++++++
+ pkg/debian13-amd64.sh      | 2 --
+ pkg/debian13-armhf.sh      | 2 --
+ pkg/debian14-amd64.sh      | 2 --
+ pkg/debian14-armhf.sh      | 2 --
+ pkg/opensuse16.0-x86_64.sh | 2 --
+ pkg/rocky10-x86_64.sh      | 2 --
+ pkg/rocky9-x86_64.sh       | 2 --
+ pkg/ubuntu2204-amd64.sh    | 2 --
+ pkg/ubuntu2404-amd64.sh    | 2 --
+ 10 files changed, 6 insertions(+), 18 deletions(-)
+
+diff --git a/etc/laminar.service.in b/etc/laminar.service.in
+index 21e0bc8..57d3e29 100644
+--- a/etc/laminar.service.in
++++ b/etc/laminar.service.in
+@@ -8,6 +8,12 @@ Documentation=https://laminar.ohwg.net/docs.html
+ User=laminar
+ EnvironmentFile=-/etc/laminar.conf
+ ExecStart=@CMAKE_INSTALL_PREFIX@/sbin/laminard -v
++# If LAMINAR_HOME doesn't exist, this sets up w xor x permissions on service start.
++StateDirectory=laminar
++ConfigurationDirectory=laminar::ro laminar/jobs::ro laminar/contexts::ro laminar/scripts::ro
++ExecStartPre=-ln -sn /etc/laminar /var/lib/laminar/cfg
++NoExecPaths=/var/lib/laminar
++ExecPaths=/var/lib/laminar/cfg
+ 
+ [Install]
+ WantedBy=multi-user.target
+diff --git a/pkg/debian13-amd64.sh b/pkg/debian13-amd64.sh
+index b534d7f..b1b151a 100755
+--- a/pkg/debian13-amd64.sh
++++ b/pkg/debian13-amd64.sh
+@@ -38,8 +38,6 @@ cat <<EOF > laminar/DEBIAN/postinst
+ #!/bin/bash
+ echo Creating laminar user with home in /var/lib/laminar
+ useradd -r -d /var/lib/laminar -s /usr/sbin/nologin laminar
+-mkdir -p /var/lib/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: /var/lib/laminar
+ EOF
+ chmod +x laminar/DEBIAN/postinst
+ 
+diff --git a/pkg/debian13-armhf.sh b/pkg/debian13-armhf.sh
+index 76744ac..246e541 100755
+--- a/pkg/debian13-armhf.sh
++++ b/pkg/debian13-armhf.sh
+@@ -55,8 +55,6 @@ cat <<EOF > laminar/DEBIAN/postinst
+ #!/bin/bash
+ echo Creating laminar user with home in /var/lib/laminar
+ useradd -r -d /var/lib/laminar -s /usr/sbin/nologin laminar
+-mkdir -p /var/lib/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: /var/lib/laminar
+ EOF
+ chmod +x laminar/DEBIAN/postinst
+ 
+diff --git a/pkg/debian14-amd64.sh b/pkg/debian14-amd64.sh
+index 38ae0fb..ceebfdc 100755
+--- a/pkg/debian14-amd64.sh
++++ b/pkg/debian14-amd64.sh
+@@ -38,8 +38,6 @@ cat <<EOF > laminar/DEBIAN/postinst
+ #!/bin/bash
+ echo Creating laminar user with home in /var/lib/laminar
+ useradd -r -d /var/lib/laminar -s /usr/sbin/nologin laminar
+-mkdir -p /var/lib/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: /var/lib/laminar
+ EOF
+ chmod +x laminar/DEBIAN/postinst
+ 
+diff --git a/pkg/debian14-armhf.sh b/pkg/debian14-armhf.sh
+index ed5b1b2..8c82027 100755
+--- a/pkg/debian14-armhf.sh
++++ b/pkg/debian14-armhf.sh
+@@ -55,8 +55,6 @@ cat <<EOF > laminar/DEBIAN/postinst
+ #!/bin/bash
+ echo Creating laminar user with home in /var/lib/laminar
+ useradd -r -d /var/lib/laminar -s /usr/sbin/nologin laminar
+-mkdir -p /var/lib/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: /var/lib/laminar
+ EOF
+ chmod +x laminar/DEBIAN/postinst
+ 
+diff --git a/pkg/opensuse16.0-x86_64.sh b/pkg/opensuse16.0-x86_64.sh
+index daa3415..5bd9783 100755
+--- a/pkg/opensuse16.0-x86_64.sh
++++ b/pkg/opensuse16.0-x86_64.sh
+@@ -53,8 +53,6 @@ make %{?_smp_mflags}
+ %post
+ echo Creating laminar user with home in %{_sharedstatedir}/laminar
+ useradd -r -d %{_sharedstatedir}/laminar -s %{_sbindir}/nologin laminar
+-mkdir -p %{_sharedstatedir}/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: %{_sharedstatedir}/laminar
+ EOF
+ 
+ rpmbuild -ba laminar.spec
+diff --git a/pkg/rocky10-x86_64.sh b/pkg/rocky10-x86_64.sh
+index c56c90c..c00b4ab 100755
+--- a/pkg/rocky10-x86_64.sh
++++ b/pkg/rocky10-x86_64.sh
+@@ -66,8 +66,6 @@ make
+ %post
+ echo Creating laminar user with home in %{_sharedstatedir}/laminar
+ useradd -r -d %{_sharedstatedir}/laminar -s %{_sbindir}/nologin laminar
+-mkdir -p %{_sharedstatedir}/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: %{_sharedstatedir}/laminar
+ EOF
+ 
+ rpmbuild -ba laminar.spec
+diff --git a/pkg/rocky9-x86_64.sh b/pkg/rocky9-x86_64.sh
+index 6d519ea..0f500cb 100755
+--- a/pkg/rocky9-x86_64.sh
++++ b/pkg/rocky9-x86_64.sh
+@@ -66,8 +66,6 @@ make
+ %post
+ echo Creating laminar user with home in %{_sharedstatedir}/laminar
+ useradd -r -d %{_sharedstatedir}/laminar -s %{_sbindir}/nologin laminar
+-mkdir -p %{_sharedstatedir}/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: %{_sharedstatedir}/laminar
+ EOF
+ 
+ rpmbuild -ba laminar.spec
+diff --git a/pkg/ubuntu2204-amd64.sh b/pkg/ubuntu2204-amd64.sh
+index 129786d..5b72874 100755
+--- a/pkg/ubuntu2204-amd64.sh
++++ b/pkg/ubuntu2204-amd64.sh
+@@ -38,8 +38,6 @@ cat <<EOF > laminar/DEBIAN/postinst
+ #!/bin/bash
+ echo Creating laminar user with home in /var/lib/laminar
+ useradd -r -d /var/lib/laminar -s /usr/sbin/nologin laminar
+-mkdir -p /var/lib/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: /var/lib/laminar
+ EOF
+ chmod +x laminar/DEBIAN/postinst
+ 
+diff --git a/pkg/ubuntu2404-amd64.sh b/pkg/ubuntu2404-amd64.sh
+index ff3500e..68b085d 100755
+--- a/pkg/ubuntu2404-amd64.sh
++++ b/pkg/ubuntu2404-amd64.sh
+@@ -38,8 +38,6 @@ cat <<EOF > laminar/DEBIAN/postinst
+ #!/bin/bash
+ echo Creating laminar user with home in /var/lib/laminar
+ useradd -r -d /var/lib/laminar -s /usr/sbin/nologin laminar
+-mkdir -p /var/lib/laminar/cfg/{jobs,contexts,scripts}
+-chown -R laminar: /var/lib/laminar
+ EOF
+ chmod +x laminar/DEBIAN/postinst
+ 

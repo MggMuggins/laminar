@@ -2,7 +2,7 @@
 
 set -e
 
-mkdir -p /var/lib/laminar/cfg/jobs/
+systemctl status laminar.service
 
 cat <<EOF >/var/lib/laminar/cfg/jobs/hello.run
 #!/bin/bash
