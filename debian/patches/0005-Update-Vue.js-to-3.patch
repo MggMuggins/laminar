@@ -7,8 +7,8 @@ Forwarded: not yet
 ---
  CMakeLists.txt           |   2 +-
  src/resources/index.html |  22 ++++----
- src/resources/js/app.js  | 131 +++++++++++++++++++++++++++--------------------
- 3 files changed, 88 insertions(+), 67 deletions(-)
+ src/resources/js/app.js  | 141 ++++++++++++++++++++++++++++-------------------
+ 3 files changed, 95 insertions(+), 70 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 0ac8914..7df3878 100644
@@ -125,7 +125,7 @@ index b5e0e8f..c2103ad 100644
     <div></div>
     <span class="version">{{version}}</span>
 diff --git a/src/resources/js/app.js b/src/resources/js/app.js
-index 1a8e552..33881c6 100644
+index 1a8e552..36c49fb 100644
 --- a/src/resources/js/app.js
 +++ b/src/resources/js/app.js
 @@ -11,17 +11,24 @@ String.prototype.hashCode = function() {
@@ -371,7 +371,7 @@ index 1a8e552..33881c6 100644
      }
    }
  
-@@ -863,11 +881,13 @@ Vue.component('RouterView', (() => {
+@@ -863,22 +881,28 @@ Vue.component('RouterView', (() => {
          // Calculate clock offset (used by ProgressUpdater)
          view.$root.clockSkew = msg.time - Math.floor((new Date()).getTime()/1000);
          view.$root.connected = true;
@@ -385,9 +385,27 @@ index 1a8e552..33881c6 100644
 -          eventSource.comp = view.$children[0];
 +          eventSource.comp = view.$refs.currentView;
            // and finally run the component handler
-           eventSource.comp[msg.type](msg.data);
+-          eventSource.comp[msg.type](msg.data);
++          if (eventSource.comp && typeof eventSource.comp[msg.type] === 'function') {
++            eventSource.comp[msg.type](msg.data);
++          }
          });
-@@ -894,38 +914,35 @@ Vue.component('RouterView', (() => {
+       } else {
+         // at this point, the component must be defined
+-        if (!eventSource.comp)
++        if (!eventSource.comp) {
+           return console.error("Page component was undefined");
++        }
+         view.$root.connected = true;
+         view.$root.showNotify(msg.type, msg.data);
+-        if(typeof eventSource.comp[msg.type] === 'function')
++        if (typeof eventSource.comp[msg.type] === 'function') {
+           eventSource.comp[msg.type](msg.data);
++        }
+       }
+     }
+     eventSource.onerror = err => {
+@@ -894,38 +918,35 @@ Vue.component('RouterView', (() => {
      }
    };
  
@@ -435,7 +453,7 @@ index 1a8e552..33881c6 100644
    computed: {
      supportsNotifications: () =>
        'Notification' in window && Notification.permission !== 'denied'
-@@ -944,8 +961,7 @@ const LaminarApp = new Vue({
+@@ -944,8 +965,7 @@ const LaminarApp = new Vue({
          });
      },
      navigate: function(path) {
@@ -445,7 +463,7 @@ index 1a8e552..33881c6 100644
        return false;
      }
    },
-@@ -953,3 +969,8 @@ const LaminarApp = new Vue({
+@@ -953,3 +973,8 @@ const LaminarApp = new Vue({
      notify: e => localStorage.setItem('showNotifications', e ? 1 : 0)
    }
  });
