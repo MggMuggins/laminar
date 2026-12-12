@@ -13,7 +13,7 @@ Build-Depends:
  bash-completion,
  cmake,
  pkgconf,
- libjs-vue,
+ libjs-vue (>= 3.0.0~),
  libjs-chart.js,
  libjs-ansi-up,
  libsqlite3-dev,
