@@ -1,3 +1,12 @@
+laminar (1.4-2~pre1) unstable; urgency=medium
+
+  * d/copyright: Add notices for embedded javascript libs
+  * laminar.service: Dynamically create /var/lib/laminar with systemd
+  * d/watch: Update to v5
+  * Update vue.js to v3
+
+ -- Wesley Hershberger <wesley.hershberger@canonical.com>  Sat, 12 Dec 2026 11:54:56 -0600
+
 laminar (1.4-1) unstable; urgency=medium
 
   * New upstream release (Closes: #1155458)
