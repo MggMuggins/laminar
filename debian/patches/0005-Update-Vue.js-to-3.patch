@@ -1,0 +1,456 @@
+From: Wesley Hershberger <wesley.hershberger@gmail.com>
+Date: Sat, 12 Dec 2026 10:21:42 -0600
+Subject: Update Vue.js to 3
+
+Signed-off-by: Wesley Hershberger <wesley.hershberger@gmail.com>
+Forwarded: not yet
+---
+ CMakeLists.txt           |   2 +-
+ src/resources/index.html |  22 ++++----
+ src/resources/js/app.js  | 131 +++++++++++++++++++++++++++--------------------
+ 3 files changed, 88 insertions(+), 67 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0ac8914..7df3878 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -120,7 +120,7 @@ add_custom_command(OUTPUT index_html_size.h
+     DEPENDS src/resources/index.html)
+ 
+ # Download 3rd-party frontend JS libs...
+-file(DOWNLOAD file:///usr/share/javascript/vue/vue.min.js
++file(DOWNLOAD file:///usr/share/javascript/vue/vue.runtime.global.prod.js
+               ${CMAKE_BINARY_DIR}/js/vue.min.js)
+ file(DOWNLOAD file:///usr/share/javascript/ansi_up/ansi_up.min.js
+               ${CMAKE_BINARY_DIR}/js/ansi_up.js)
+diff --git a/src/resources/index.html b/src/resources/index.html
+index b5e0e8f..c2103ad 100644
+--- a/src/resources/index.html
++++ b/src/resources/index.html
+@@ -21,7 +21,7 @@
+  <template id="home"><div id="page-home-main">
+   <nav>
+    <table class="table striped">
+-    <tr v-for="job in jobsQueued">
++    <tr v-for="job in jobsQueued" :key="job.name + '#' + job.number">
+      <td>
+       <span v-html="runIcon(job.result)"></span>
+       <router-link :to="'jobs/'+job.name">{{job.name}}</router-link>
+@@ -29,7 +29,7 @@
+       <i>queued</i>
+      </td>
+     </tr>
+-    <tr v-for="job in jobsRunning">
++    <tr v-for="job in jobsRunning" :key="job.name + '#' + job.number">
+      <td>
+       <span v-html="runIcon(job.result)"></span>
+       <router-link :to="'jobs/'+job.name">{{job.name}}</router-link>
+@@ -40,7 +40,7 @@
+       </div>
+      </td>
+     </tr>
+-    <tr v-for="job in jobsRecent">
++    <tr v-for="job in jobsRecent" :key="job.name + '#' + job.number">
+      <td>
+       <span v-html="runIcon(job.result)"></span>
+       <router-link :to="'jobs/'+job.name">{{job.name}}</router-link>
+@@ -55,13 +55,13 @@
+     <div>
+      <h3>Recent regressions</h3>
+      <table>
+-      <tr v-for="job in resultChanged" v-if="job.lastFailure>job.lastSuccess"><td><router-link :to="'jobs/'+job.name+'/'+job.lastFailure">{{job.name}} #{{job.lastFailure}}</router-link> since <router-link :to="'jobs/'+job.name+'/'+job.lastSuccess">#{{job.lastSuccess}}</router-link></tr>
++      <tr v-for="job in regressions()" :key="job.name"><td><router-link :to="'jobs/'+job.name+'/'+job.lastFailure">{{job.name}} #{{job.lastFailure}}</router-link> since <router-link :to="'jobs/'+job.name+'/'+job.lastSuccess">#{{job.lastSuccess}}</router-link></tr>
+      </table>
+     </div>
+     <div>
+      <h3>Low pass rates</h3>
+      <table>
+-      <tr v-for="job in lowPassRates"><td><router-link :to="'jobs/'+job.name">{{job.name}}</router-link></td><td>{{Math.round(job.passRate*100)}}&nbsp;%</td></tr>
++      <tr v-for="job in lowPassRates" :key="job.name"><td><router-link :to="'jobs/'+job.name">{{job.name}}</router-link></td><td>{{Math.round(job.passRate*100)}}&nbsp;%</td></tr>
+      </table>
+     </div>
+     <div>
+@@ -82,7 +82,7 @@
+   <nav style="display: grid; grid-auto-flow: column; justify-content: space-between; align-items: end; padding: 10px 15px;">
+    <div style="display:grid; grid-auto-flow: column; grid-gap: 15px; padding: 5px 0;">
+     <a v-show="ungrouped.length" :class="{'active':group==null}" href v-on:click.prevent="group = null">Ungrouped Jobs</a>
+-    <a v-for="g in Object.keys(groups)" :class="{'active':g==group}" href v-on:click.prevent="group = g">{{g}}</a>
++    <a v-for="g in Object.keys(groups)" :key="g" :class="{'active':g==group}" href v-on:click.prevent="group = g">{{g}}</a>
+    </div>
+    <div style="display: grid; grid-auto-flow: column; align-items: center; gap: 15px">
+     <router-link :to="wallboardLink()" style="display: inherit;" title="Wallboard">
+@@ -99,7 +99,7 @@
+    </div>
+   </nav>
+   <table class="striped" id="job-list">
+-    <tr v-for="job in filteredJobs()">
++    <tr v-for="job in filteredJobs()" :key="job.name">
+     <td><router-link :to="'jobs/'+job.name">{{job.name}}</router-link></td>
+     <td style="white-space: nowrap;"><span v-html="runIcon(job.result)"></span> <router-link :to="'jobs/'+job.name+'/'+job.number">#{{job.number}}</router-link></td>
+     <td>{{formatDate(job.started)}}</td>
+@@ -109,7 +109,7 @@
+  </div></template>
+  
+  <template id="wallboard"><div class="wallboard">
+-  <router-link :to="'jobs/'+job.name+'/'+job.number" tag="div" v-for="job in wallboardJobs()" :data-result="job.result">
++  <router-link :to="'jobs/'+job.name+'/'+job.number" tag="div" v-for="job in wallboardJobs()" :key="job.name + '#' + job.number" :data-result="job.result">
+    <span style="font-size: 36px; font-weight: bold;">{{job.name}} #{{job.number}}</span><br>
+    <span style="font-size: 30px;">{{formatDate(job.started)}}</span><br>
+    <span style="font-size: 26px;">{{job.reason}}</span>
+@@ -139,7 +139,7 @@
+      <th class="text-center">Duration <a class="sort" :class="(sort.field=='duration'?sort.order:'')" v-on:click="do_sort('duration')">&nbsp;</a></th>
+      <th class="text-center vp-sm-hide">Reason <a class="sort" :class="(sort.field=='reason'?sort.order:'')" v-on:click="do_sort('reason')">&nbsp;</a></th>
+     </tr></thead>
+-    <tr v-for="job in jobsQueued.concat(jobsRunning).concat(jobsRecent)" track-by="$index">
++    <tr v-for="job in jobsQueued.concat(jobsRunning).concat(jobsRecent)" :key="job.name + '#' + job.number">
+      <td style="width:1px"><span v-html="runIcon(job.result)"></span></td>
+      <td><router-link :to="'jobs/'+route.params.name+'/'+job.number">#{{job.number}}</router-link></td>
+      <td class="text-center"><span v-if="job.result!='queued'">{{formatDate(job.started)}}</span></td>
+@@ -180,7 +180,7 @@
+      <dt>Artifacts</dt>
+      <dd>
+       <ul style="margin-bottom: 0">
+-       <li v-for="art in job.artifacts"><a :href="art.url" target="_self">{{art.filename}}</a> [{{ art.size | iecFileSize }}]</li>
++       <li v-for="art in job.artifacts" :key="art.filename"><a :href="art.url" target="_self">{{art.filename}}</a> [{{ iecFileSize(art.size) }}]</li>
+       </ul>
+      </dd>
+     </dl>
+@@ -199,7 +199,7 @@
+    </router-link>
+    <div id="nav-top-links" style="display: grid; grid-auto-flow: column; justify-content: start; gap: 15px; padding: 0 15px; align-items: center; font-size: 16px;">
+     <router-link to="jobs">Jobs</router-link>
+-    <router-link v-for="(crumb,i) in route.path.slice(1).split('/').slice(1,-1)" :to="route.path.split('/').slice(0,i+3).join('/')">{{crumb}}</router-link>
++    <router-link v-for="(crumb,i) in route.path.slice(1).split('/').slice(1,-1)" :key="i" :to="route.path.split('/').slice(0,i+3).join('/')">{{crumb}}</router-link>
+    </div>
+    <div></div>
+    <span class="version">{{version}}</span>
+diff --git a/src/resources/js/app.js b/src/resources/js/app.js
+index 1a8e552..33881c6 100644
+--- a/src/resources/js/app.js
++++ b/src/resources/js/app.js
+@@ -11,17 +11,24 @@ String.prototype.hashCode = function() {
+   return r;
+ };
+ 
+-// Filter to pretty-print the size of artifacts
+-Vue.filter('iecFileSize', bytes => {
+-  const exp = Math.floor(Math.log(bytes) / Math.log(1024));
+-  return (bytes / Math.pow(1024, exp)).toFixed(1) + ' ' +
+-    ['B', 'KiB', 'MiB', 'GiB', 'TiB'][exp];
+-});
++// Vue 3 removed the instance event API, so use a small module-level event bus
++const eventHandlers = {};
++const emitEvent = (name, payload) => {
++  (eventHandlers[name] || []).forEach(handler => handler(payload));
++};
++const onEvent = (name, handler) => {
++  if(!eventHandlers[name])
++    eventHandlers[name] = [];
++  eventHandlers[name].push(handler);
++};
+ 
++const navigateTo = path => {
++  history.pushState(null, null, path);
++  emitEvent('navigate');
++};
+ 
+ // Mixin for periodically updating a progress bar
+-Vue.mixin({
+-  data: () => ({ jobsRunning: [] }),
++const progressMixin = {
+   methods: {
+     updateProgress(o) {
+       if (o.etc) {
+@@ -32,7 +39,7 @@ Vue.mixin({
+       }
+     }
+   },
+-  beforeDestroy: () => {
++  beforeUnmount() {
+     clearInterval(this.updateTimer);
+   },
+   watch: {
+@@ -54,10 +61,10 @@ Vue.mixin({
+       }
+     }
+   }
+-});
++};
+ 
+ // Utility methods
+-Vue.mixin({
++const utilityMixin = {
+   methods: {
+     // Get an svg icon given a run result
+     runIcon: result =>
+@@ -83,6 +90,12 @@ Vue.mixin({
+            <animateTransform attributeName="transform" type="rotate" repeatCount="indefinite" dur="2s" values="0 50 50;360 50 50"></animateTransform>
+           </circle>
+          </svg>`,
++    // Pretty-print the size of artifacts
++    iecFileSize: bytes => {
++      const exp = Math.floor(Math.log(bytes) / Math.log(1024));
++      return (bytes / Math.pow(1024, exp)).toFixed(1) + ' ' +
++        ['B', 'KiB', 'MiB', 'GiB', 'TiB'][exp];
++    },
+     // Pretty-print a unix date
+     formatDate: unix => {
+       // TODO: reimplement when toLocaleDateString() accepts formatting options on most browsers
+@@ -107,7 +120,7 @@ Vue.mixin({
+         return (end-start) + ' seconds';
+     }
+   }
+-});
++};
+ 
+ // Chart factory
+ const Charts = (() => {
+@@ -407,13 +420,14 @@ Chart.defaults.plugins.tooltip.animation = false;
+ 
+ // Component for the / endpoint
+ const Home = templateId => {
+-  const state = {
++  const state = Vue.reactive({
+     jobsQueued: [],
++    jobsRunning: [],
+     jobsRecent: [],
+     resultChanged: [],
+     lowPassRates: [],
+-  };
+-  let chtUtilization, chtBuildsPerDay, chtBuildsPerJob, chtTimePerJob;
++  });
++  let chtUtilization, chtBuildsPerDay, chtBuildsPerJob, chtTimePerJob, chtBuildTimeChanges;
+   let completedCounts;
+   return {
+     template: templateId,
+@@ -437,6 +451,9 @@ const Home = templateId => {
+           chtBuildTimeChanges = Charts.createRunTimeChangesChart("chartBuildTimeChanges", msg.buildTimeChanges);
+         });
+       },
++      regressions: function() {
++        return state.resultChanged.filter(job => job.lastFailure > job.lastSuccess);
++      },
+       job_queued: function(data) {
+         state.jobsQueued.splice(state.jobsQueued.length - data.queueIndex, 0, data);
+         this.$forceUpdate();
+@@ -448,8 +465,8 @@ const Home = templateId => {
+         chtUtilization.executorBusyChanged(true);
+       },
+       job_completed: function(data) {
+-        if(!(job.name in completedCounts))
+-          completedCounts[job.name] = 0;
++        if(!(data.name in completedCounts))
++          completedCounts[data.name] = 0;
+         for(let i = 0; i < state.jobsRunning.length; ++i) {
+           const job = state.jobsRunning[i];
+           if (job.name == data.name && job.number == data.number) {
+@@ -475,7 +492,7 @@ const Home = templateId => {
+             break;
+           }
+         }
+-        completedCounts[job.name]++;
++        completedCounts[data.name]++;
+         chtBuildsPerDay.jobCompleted(data.result === 'success')
+         chtUtilization.executorBusyChanged(false);
+         chtBuildsPerJob.jobCompleted(data.name);
+@@ -488,14 +505,15 @@ const Home = templateId => {
+ 
+ // Component for the /jobs and /wallboard endpoints
+ const All = templateId => {
+-  const state = {
++  const state = Vue.reactive({
+     jobs: [],
++    jobsRunning: [],
+     search: '',
+     groups: {},
+     regexps: {},
+     group: null,
+     ungrouped: []
+-  };
++  });
+   return {
+     template: templateId,
+     data: () => state,
+@@ -581,7 +599,7 @@ const All = templateId => {
+ 
+ // Component for the /job/:name endpoint
+ const Job = templateId => {
+-  const state = {
++  const state = Vue.reactive({
+     description: '',
+     jobsQueued: [],
+     jobsRunning: [],
+@@ -590,7 +608,7 @@ const Job = templateId => {
+     lastFailed: null,
+     pages: 0,
+     sort: {}
+-  };
++  });
+   let chtBuildTime = null;
+   return {
+     template: templateId,
+@@ -653,7 +671,7 @@ const Job = templateId => {
+         this.query(state.sort)
+       },
+       query: function(q) {
+-        this.$root.$emit('navigate', q);
++        emitEvent('navigate', q);
+       }
+     }
+   };
+@@ -664,11 +682,12 @@ const Run = templateId => {
+   const utf8decoder = new TextDecoder('utf-8');
+   const ansi_up = new AnsiUp;
+   ansi_up.use_classes = true;
+-  const state = {
++  const state = Vue.reactive({
+     job: { artifacts: [], upstream: {} },
++    jobsRunning: [],
+     latestNum: null,
+     logComplete: false,
+-  };
++  });
+   // if the page is scrolled to the bottom, the scroll position "sticks"
+   // there and follows new log output as it is rendered, like tail -f.
+   // Any upward scroll disengages this, scrolling back to the bottom
+@@ -764,9 +783,9 @@ const Run = templateId => {
+     methods: {
+       status: function(data) {
+         // Check for the /latest endpoint
+-        const params = this._props.route.params;
++        const params = this.route.params;
+         if(params.number === 'latest')
+-          return this.$router.replace('jobs/' + params.name + '/' + data.latestNum);
++          return navigateTo('jobs/' + params.name + '/' + data.latestNum);
+ 
+         state.number = parseInt(params.number);
+         state.jobsRunning = [];
+@@ -809,7 +828,7 @@ const Run = templateId => {
+   };
+ };
+ 
+-Vue.component('RouterLink', {
++const RouterLink = {
+   name: 'router-link',
+   props: {
+     to:  { type: String },
+@@ -819,26 +838,25 @@ Vue.component('RouterLink', {
+   methods: {
+     navigate: function(e) {
+       e.preventDefault();
+-      history.pushState(null, null, this.to);
+-      this.$root.$emit('navigate');
++      navigateTo(this.to);
+     }
+   }
+-});
++};
+ 
+-Vue.component('RouterView', (() => {
++const RouterView = (() => {
+   const routes = [
+-    { path: /^$/,                   component: Home('#home') },
+-    { path: /^jobs$/,               component:  All('#jobs') },
+-    { path: /^wallboard$/,          component:  All('#wallboard') },
+-    { path: /^jobs\/(?<name>[^\/]+)$/,         component:  Job('#job') },
+-    { path: /^jobs\/(?<name>[^\/]+)\/(?<number>\d+)$/, component:  Run('#run') }
++    { path: /^$/,                   component: Vue.markRaw(Home('#home')) },
++    { path: /^jobs$/,               component: Vue.markRaw(All('#jobs')) },
++    { path: /^wallboard$/,          component: Vue.markRaw(All('#wallboard')) },
++    { path: /^jobs\/(?<name>[^\/]+)$/,         component: Vue.markRaw(Job('#job')) },
++    { path: /^jobs\/(?<name>[^\/]+)\/(?<number>\d+)$/, component: Vue.markRaw(Run('#run')) }
+   ];
+ 
+   const resolveRoute = path => {
+-    for(i in routes) {
++    for(const i in routes) {
+       const r = routes[i].path.exec(path);
+       if(r)
+-        return [routes[i].component, r.groups];
++        return [routes[i].component, r.groups || {}];
+     }
+   }
+ 
+@@ -863,11 +881,13 @@ Vue.component('RouterView', (() => {
+         // Calculate clock offset (used by ProgressUpdater)
+         view.$root.clockSkew = msg.time - Math.floor((new Date()).getTime()/1000);
+         view.$root.connected = true;
+-        [view.currentView, route.params] = resolveRoute(path);
++        const [currentView, params] = resolveRoute(path);
++        view.currentView = currentView;
++        view.route.params = params;
+         // the component won't be instantiated until nextTick
+         view.$nextTick(() => {
+           // component is ready, update it with the data from the eventsource
+-          eventSource.comp = view.$children[0];
++          eventSource.comp = view.$refs.currentView;
+           // and finally run the component handler
+           eventSource.comp[msg.type](msg.data);
+         });
+@@ -894,38 +914,35 @@ Vue.component('RouterView', (() => {
+     }
+   };
+ 
+-  let route = {};
+-
+   return {
+     name: 'router-view',
+-    template: `<component :is="currentView" :route="route"></component>`,
++    template: `<component :is="currentView" ref="currentView" :route="route"></component>`,
+     data: () => ({
+       currentView: routes[0].component, // default to home
+-      route: route
++      route: { params: {} }
+     }),
+     created: function() {
+-      this.$root.$on('navigate', query => {
++      onEvent('navigate', query => {
+         setupEventSource(this, query);
+       });
+       window.addEventListener('popstate', () => {
+-        this.$root.$emit('navigate');
++        emitEvent('navigate');
+       });
+       // initial navigation
+-      this.$root.$emit('navigate');
++      emitEvent('navigate');
+     }
+   };
+-})());
++})();
+ 
+-const LaminarApp = new Vue({
+-  el: '#app',
+-  data: {
++const app = Vue.createApp({
++  data: () => ({
+     title: '', // populated by status message
+     version: '',
+     clockSkew: 0,
+     connected: false,
+     notify: 'localStorage' in window && localStorage.getItem('showNotifications') == 1,
+     route: { path: '', params: {} }
+-  },
++  }),
+   computed: {
+     supportsNotifications: () =>
+       'Notification' in window && Notification.permission !== 'denied'
+@@ -944,8 +961,7 @@ const LaminarApp = new Vue({
+         });
+     },
+     navigate: function(path) {
+-      history.pushState(null, null, path);
+-      this.$emit('navigate');
++      navigateTo(path);
+       return false;
+     }
+   },
+@@ -953,3 +969,8 @@ const LaminarApp = new Vue({
+     notify: e => localStorage.setItem('showNotifications', e ? 1 : 0)
+   }
+ });
++app.mixin(progressMixin);
++app.mixin(utilityMixin);
++app.component('RouterLink', RouterLink);
++app.component('RouterView', RouterView);
++const LaminarApp = app.mount('#app');

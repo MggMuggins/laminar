@@ -2,3 +2,4 @@
 fix-memory-leak-in-handleBadgeRequest.patch
 fix-buffer-overflow.patch
 0001-reconfigure-config-dirs.patch
+0005-Update-Vue.js-to-3.patch
